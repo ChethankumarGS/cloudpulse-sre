@@ -1,0 +1,29 @@
+name: CI
+on: [push, pull_request]
+jobs:
+  terraform:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: 1.9.8
+      - name: Format check
+        run: terraform fmt -check -recursive
+        working-directory: terraform
+      - name: Init (no backend)
+        run: terraform init -backend=false
+        working-directory: terraform
+      - name: Validate
+        run: terraform validate
+        working-directory: terraform
+  python:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install pyyaml
+      - name: Unit tests
+        run: python -m unittest discover -s tests -v
