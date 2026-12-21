@@ -1,4 +1,5 @@
 # CloudPulse SRE: AWS Terraform Stack, Load Harness and Self-Service Diagnostics
+**Live demo:** https://cloudpulse-sre-demo.vercel.app runs the checks, the load harness and the log scanner as a serverless demo (source in `demo/`).
 
 A reference stack and toolkit for running a small service on AWS: Terraform for the VPC, PostgreSQL (RDS),
 a Kubernetes cluster (EKS) and CloudWatch alerting, plus a Python load-test harness and a Python
