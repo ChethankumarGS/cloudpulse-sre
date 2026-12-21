@@ -1,0 +1,8 @@
+{
+    "name": "cloudpulse-sre-demo",
+    "version": "1.0.0",
+    "private": true,
+    "type": "module",
+    "description": "Live demo of the CloudPulse SRE diagnostic CLI, load harness and log scanner.",
+    "engines": { "node": "22.x" }
+}
